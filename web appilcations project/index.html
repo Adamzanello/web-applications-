@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f4">
+  <title>Briefly — Notes to summary</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.8h7l4 4V20a1 1 0 0 1-1 1H7a2 2 0 0 1-2-2V5.8a2 2 0 0 1 2-2Z"/><path d="M14 4v5h5M8.5 13h7M8.5 16.5h7"/></svg>
+        </span>
+        briefly
+      </div>
+      <div class="local-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        Your notes stay in your browser
+      </div>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div class="eyebrow"><span aria-hidden="true"></span> A clearer way to recap</div>
+        <h1 id="page-title">Big notes, meet<br>the short version.</h1>
+        <p>Drop in your notes and get a quick, readable summary. Then send it straight from your email app.</p>
+      </section>
+
+      <section class="workspace" aria-label="Notes summarizer">
+        <div class="panel">
+          <div class="panel-heading">
+            <div class="panel-title">
+              <span class="step" aria-hidden="true">01</span>
+              <div><h2>Your notes</h2><p class="subheading">Paste or type anything to get started</p></div>
+            </div>
+            <button class="clear-button" id="clearButton" type="button" disabled>Clear</button>
+          </div>
+          <textarea id="notes" placeholder="Paste meeting notes, class notes, or a long piece of text here…" aria-label="Your notes"></textarea>
+          <div class="input-meta"><span id="inputCount">0 words</span><span>Works best with a few sentences</span></div>
+          <div class="controls">
+            <div>
+              <label class="field-label" for="length">Summary length</label>
+              <select id="length">
+                <option value="short">Short</option>
+                <option value="balanced" selected>Balanced</option>
+                <option value="detailed">Detailed</option>
+              </select>
+            </div>
+            <button class="primary-button" id="summarizeButton" type="button" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg>
+              Summarize notes
+            </button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div class="panel-title">
+              <span class="step" aria-hidden="true">02</span>
+              <div><h2>Your summary</h2><p class="subheading">Review and edit before you share</p></div>
+            </div>
+          </div>
+          <div class="output-area">
+            <textarea id="summary" placeholder="Your summary will show up here…" aria-label="Your summary" readonly></textarea>
+          </div>
+          <div class="output-meta">
+            <span class="summary-hint" id="summaryHint">Your summary is ready to edit or send</span>
+            <span class="summary-count" id="summaryCount"></span>
+          </div>
+          <div class="email-row">
+            <div>
+              <label class="field-label" for="emailSubject">Email subject</label>
+              <input id="emailSubject" type="text" value="My notes summary" maxlength="120">
+            </div>
+            <button class="primary-button email-button" id="emailButton" type="button" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              Open email
+            </button>
+          </div>
+          <div class="email-actions">
+            <button class="secondary-button" id="copyButton" type="button" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+              Copy summary
+            </button>
+          </div>
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <div class="how-it-works" aria-label="How it works">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>Private by design</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Instant, in-browser summaries</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>Send when you're ready</span>
+      </div>
+    </main>
+  </div>
+
+  <script src="index.js" defer></script>
+</body>
+</html>
